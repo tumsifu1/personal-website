@@ -1,0 +1,47 @@
+.boarding,.under,.passportTop,.operands{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.boarding{margin:18px 0}
+#hunt,#book,#continueTrip,.chapterGame :is(button,a),.under :is(button,a){display:inline-block;border-radius:28px;padding:10px 15px;border:1px solid #ffffff66;font:600 14px Man}
+#hunt,#continueTrip,.under [aria-pressed=true],.chapterGame :is(button,a):hover{background:#fff6df;color:#111}
+#book{color:#a6faca;border-style:dashed}
+#clueBox{border-block:1px dashed #fff4;padding:16px 0}
+#clueBox p{font:30px/1.12 Inst;margin:12px 0}
+#feedback{font-size:14px;color:#a6faca}
+#skip{margin-top:14px;font-weight:700}
+#skip:disabled{display:none}
+.hunting h2{font-size:48px}.hunting h2 br{display:none}.hunting h2 em{margin-left:10px}
+#visa{width:min(94vw,620px);background:repeating-radial-gradient(ellipse at center,#00744909 0 1px,transparent 1px 5px),#fff4d9;color:#172843;border:0;border-radius:16px;padding:clamp(16px,4vw,36px);max-height:90svh}
+#visa::backdrop{background:#010c11bb;backdrop-filter:blur(7px)}
+.passportTop{justify-content:space-between;font:13px monospace;letter-spacing:.16em;border-bottom:1px solid #15273a66}
+#shut{font-size:28px}
+#visa h2{font:italic 53px/1 Inst;letter-spacing:-.03em;margin:16px 0}
+#visa p{font-size:14px;margin:0 0 16px}
+#stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#stamps button{color:#0b5448;border:3px double;border-radius:12px;min-height:84px;text-transform:uppercase;font:bold 10px monospace;transform:rotate(var(--tilt))}
+#stamps button:nth-child(3n){color:#b01e36;border-radius:50%}
+#stamps button:nth-child(3n+1){color:#143b8b}
+#stamps b{display:block;font:32px Inst}
+#stamps button:disabled{border:1px dashed #93764777;transform:none;color:#93764788;font-size:21px}
+#continueTrip{background:#112d40;color:#fff;margin-top:22px}
+.chapterGame{margin-top:22px;touch-action:auto}
+.chapterGame :is(button,a){margin:5px 6px 3px 0}
+.chapterGame .finish{display:block;border:none;padding-left:0;text-decoration:underline}
+.chapterGame button:disabled{opacity:.42}
+#chapter .chapterGame p{margin-bottom:12px}
+.under{margin-top:18px;gap:8px}
+.under :is(button,a){font-size:13px}
+.modes{margin-bottom:14px}
+#alu{background:#161c20;padding:6%;border-radius:20px;border:1px solid #fff3}
+.operands{margin:24px 0}
+.operands label{flex:1;min-width:95px}
+#alu input,#alu select{background:#080b10;color:white;padding:10px;border:1px solid #fff5;border-radius:6px;font:15px monospace}
+#alu input{width:100%;display:block;margin-top:6px}
+#result{color:#99ffc2;font:clamp(18px,2vw,30px) monospace;overflow-wrap:anywhere}
+#result small{display:block;margin:16px 0 4px;color:white;font:12px Man}
+@media(max-width:600px){#stamps{grid-template-columns:repeat(3,1fr)}#stamps button{font-size:9px}.boarding{gap:7px}#hunt,#book{padding:9px;font-size:13px}}
+#choices{display:flex;flex-wrap:wrap;gap:8px}
+#choices button,#againDay{border:1px solid #fff6;padding:10px 14px;border-radius:24px;font:14px Man}
+#choices button:hover,#againDay:hover{background:#ff9694;color:black}
+.essays [data-id=beliefs] blockquote{font-size:24px;line-height:1.2;border-top:1px solid #fff3;padding-top:20px;margin:26px 0 0;letter-spacing:0}
+.essays [data-id=beliefs] cite{margin-top:8px;font-size:12px}
+.essays #verdict{color:#ff9694}
+#priority{margin:12px 0}

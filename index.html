@@ -1,0 +1,102 @@
+<!doctype html><html lang="en" class="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaron Moise · Tumsifu</title><meta name="description" content="From Tarakea to Salt Lake City. Aaron Moise on engineering, sales, wrestling and learning four languages.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="main.js"></script><script defer src="play.js"></script><script defer src="beads.js"></script><script defer src="now.js"></script><script defer src="globe.js"></script><script defer src="radio.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="travel.css"><script defer src="passport.js"></script></head>
+<body class="evening"><nav><a class="brand" href="#home"><img src="mark.svg" width="38" alt="">Tumsifu</a><div id="links"><a href="#story">Story</a><a href="#world">World</a><a href="#beliefs">Beliefs</a><a href="#now">Now</a><a href="#lab">Play</a><a href="#contact" class="mobile-contact">Get in touch</a></div>
+<div class="actions"><button id="theme" aria-label="Switch to day" title="Switch to day">☀︎</button><a class="contact" href="#contact">Get in touch <span class="arrow">→</span></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></div></nav>
+<main>
+<header class="page" id="home">
+<div class="scene" aria-hidden="true"><div class="dusk"></div><div class="night"></div><svg class="moon" viewBox="0 0 80 80"><path fill="#fff8dc" d="M12 14A37 37 0 1 0 74 53A41 41 0 0 1 12 14Z"/></svg></div><canvas id="birds" aria-hidden="true"></canvas>
+<div class="onAir" role="group" aria-label="Kibo FM">
+<button id="sound"><i aria-hidden="true"></i><strong>Play Kibo FM</strong></button>
+<button id="mix" aria-label="Open record player and edit melody" aria-haspopup="dialog" title="Open record player"><span id="wave" aria-hidden="true"></span></button></div>
+<h1 aria-label="Tumsifu"><span>T</span><span>u</span><span>m</span><span>s</span><span>i</span>&#8203;<em style="font-style:normal;margin-left:0"><span>f</span><span>u</span><span></span><span></span><span></span></em></h1>
+<canvas id="swap" aria-hidden="true"></canvas>
+<button id="alias" aria-label="Switch between Aaron Moise and Tumsifu"><span>Also Aaron Moise</span> ⇄</button>
+<button id="summit" aria-label="Explore World from Kilimanjaro"><span>World ↗</span></button><div id="ridge" role="group" aria-label="Kilimanjaro melody"><svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path id="string"/></svg></div><div class="wild"><button class="animal calf" data-section="Story" aria-label="Story · Tap the giraffe calf to visit, or drag to play"><svg aria-hidden="true"><use href="wild.svg#giraffe"/></svg></button><button class="animal giraffes" data-section="Story" aria-label="Story · Tap the giraffe to visit, or drag to play"><svg aria-hidden="true"><use href="wild.svg#giraffe"/></svg></button><button class="animal cat" data-section="Run" aria-label="Make the cheetah run or drag to play"><svg aria-hidden="true"><use href="wild.svg#cheetah"/></svg></button><button class="animal lions" data-section="Beliefs" aria-label="Beliefs · Tap the lion to visit, or drag to play"><svg aria-hidden="true"><use href="wild.svg#lion"/></svg></button><button class="animal female" data-section="Now" aria-label="Now · Tap the lioness to visit, or drag to play"><svg aria-hidden="true"><use href="wild.svg#lioness"/></svg></button></div>
+<svg class="ground" viewBox="0 0 1000 150" preserveAspectRatio="none"><path d="M0 28Q165 -2 310 14T665 16Q815 7 1000 23V150H0Z"/></svg>
+<div class="base"><div class="caption">Kilimanjaro · Tanzania</div><div id="guide" aria-live="polite">Tap the mountain. Drag the animals.</div><a id="arcade" href="#table">Play foosball <small>↗</small></a></div>
+</header>
+<section class="page" id="lab" hidden>
+<div class="subnav"><a href="#lab">Curiosities</a><a href="#table">Foosball</a><a href="#chip">CPU</a></div>
+<div class="sub" data-id="lab"><div class="labGrid">
+<div><div class="label">01 / Things I keep thinking about</div><h2>Down the<br><em>rabbit hole.</em></h2><div id="wonder" aria-live="polite"></div><button id="another">Another thought ↗</button></div>
+<div id="skyMap"><svg viewBox="0 0 500 500" aria-hidden="true"><g id="dust"></g><path id="threads" fill="none" stroke="#fdf0b994" stroke-width="1.1" stroke-dasharray="4 5"/></svg></div></div></div>
+<div class="sub" data-id="table" hidden><div class="labGrid">
+<div><div class="label">02 / Queen’s · Capstone</div><h2>Beat the<br><em>machine.</em></h2><p>For my capstone we built a robot that plays foosball. Here’s a little browser version. I’ll give you red.</p><p>Drag sideways or use the arrow keys to move your row. First to three wins.</p>
+<button id="serve">Serve the ball ↗</button> <button id="fresh" hidden>Reset</button><div class="under"><button id="vision" aria-pressed="false">Show bot vision</button><a href="https://github.com/tumsifu1/RoboticFoosball" target="_blank" rel="noopener">Capstone ↗</a></div></div>
+<div id="match"><div class="score"><span>Bot · Blue</span><b id="score" aria-live="polite">0 : 0</b><span>You · Red</span></div><canvas id="pitch" width="720" height="900" tabindex="0" aria-label="Foosball pitch. Drag left or right or use the arrow keys."></canvas><div id="call" aria-live="polite">Your serve</div></div>
+</div></div>
+<div class="sub" data-id="chip" hidden><div class="labGrid">
+<div><div class="label">03 / Queen’s · Computer engineering</div><h2>Eight little<br><em>switches.</em></h2><p>I designed a RISC processor at Queen’s. Here’s a tiny model of one part of it. A row of switches holds a number. Give it an instruction and watch the bits change.</p>
+<p id="bitStory" aria-live="polite">Try doubling 128. Where does the 1 go?</p></div>
+<div><div class="under modes"><button id="easy" aria-pressed="true">8 switches</button><button id="real" aria-pressed="false">32-bit ALU</button></div><div id="board"><div class="score">TUMSIFU / 08 <span id="carry">Carry 0</span></div><output id="decimal">128</output><div id="bits"></div><div id="ops"><button>+1</button><button>×2</button><button>Flip bits</button><button>Reset</button></div></div><div id="alu" hidden><div class="score">SIMPLE RISC <span id="opcode"></span></div><div class="operands"><label>A<input id="regA" type="number" min="0" max="4294967295" value="65536"></label><label>B<input id="regB" type="number" min="0" max="4294967295" value="65536"></label></div><label>Operation <select id="instruction"></select></label><div id="result" aria-live="polite"></div><div class="under"><button id="again">LO → A</button><a href="https://github.com/tumsifu1/simpleRISC-Computer/blob/main/ALU.v" target="_blank" rel="noopener">ALU.v ↗</a></div></div></div></div></div>
+</section>
+<section class="page" id="story" hidden><div class="storyhead"><div class="label">01 / My story</div><h2>How I<br> got <em>here.</em></h2>
+<div class="turn"><button aria-label="Previous chapter" id="prev">←</button><span id="count"></span><button aria-label="Next chapter" id="next">→</button></div><div id="chapters"></div></div>
+<div class="deck"><div class="behind"></div><article aria-live="polite" id="chapter"></article></div></section>
+<section class="page" id="world" hidden><div class="subnav"><a href="#world">Globe</a><a href="#airports">Airports</a><a href="#languages">Languages</a></div><div class="sub" data-id="world"><div class="spread atlas"><div><h2>14 countries.<br><em>So far.</em></h2><div class="boarding"><button id="hunt">Play the globe ↗</button><button id="book">Passport · 0/14</button></div><div id="clueBox" hidden><div class="label" id="leg"></div><p id="question"></p><div id="feedback" aria-live="polite"></div><button id="skip">Skip clue →</button></div><p id="explore">Drag the globe or pick a country.</p><div id="places"></div><p id="memory" aria-live="polite"></p></div><canvas id="earth" width="920" height="920" aria-label="Globe with my fourteen visited countries highlighted"></canvas></div>
+</div><div class="sub" data-id="airports" hidden><div class="terminal">
+<div><h2>My top <em>five.</em></h2><div class="boardhead label"><span>Rank</span><span>Airport</span><span>Local time</span></div><ol id="flights"></ol></div>
+<article class="tag" aria-live="polite"><div class="stub"><span class="label">Aaron Moise</span><span id="rank"></span></div><div class="ticket"><div id="airportCode"></div><div id="airportName"></div><svg id="view" viewBox="0 0 420 144" aria-hidden="true"></svg><p id="opinion"></p></div><div class="barcode" aria-hidden="true"></div></article>
+</div></div><div class="sub" data-id="languages" hidden><div class="spread language"><h2>Four<br><em>languages.</em></h2><div id="bars"></div></div></div></section>
+<section class="page" id="beliefs" hidden><div class="subnav"><a href="#beliefs">Priorities</a><a href="#journey">Journey</a><a href="#agency">Agency</a><a href="#potential">Potential</a><a href="#time">Time</a></div>
+<div class="threads">
+<div class="loom"><div class="weave"><canvas id="beads" width="1100" height="1100" aria-label="Interactive beadwork inspired by my Maasai heritage"></canvas>
+<div id="pyramid" role="group" aria-label="Explore Maslow’s hierarchy" hidden></div>
+<div id="triad"><button>Health</button><button>Mission</button><button>People</button></div>
+<button id="trail" hidden>Follow the trail ↑</button></div></div>
+<div class="essays">
+<div class="sub" data-id="beliefs">
+<h2>One free <em>evening.</em></h2><p id="dilemma"></p><div id="choices"></div><p id="verdict" aria-live="polite"></p><button id="againDay" hidden>Try another evening ↻</button><blockquote>“Three things in life – your health, your mission, and the people you love. That’s it.”<cite>Naval Ravikant</cite></blockquote><p id="priority" aria-live="polite" hidden></p>
+<a class="forward" href="#journey">The journey →</a></div>
+<div class="sub" data-id="journey" hidden><h2>The journey is <em>absolutely</em> the reward.</h2>
+<div id="hike" aria-live="polite"><p>Ask me how I ended up on the wrestling team and I’ll start telling you about a guy who kept inviting me to practice. Ask me about a place I’ve been and chances are I’ll tell you about somebody I met there.</p>
+<p>I have pretty big ambitions. I also know who I’ll be talking about when I get there.</p></div>
+<a href="#agency" class="forward">My favourite people →</a></div>
+<div class="sub" data-id="agency" hidden><h2>People who <em>make it happen.</em></h2>
+<p>My favourite people to meet are people with high agency. They don’t wait for permission to go do something in the world.</p>
+<a href="#potential" class="forward">What I’m chasing →</a></div>
+<div class="sub" data-id="potential" hidden><div class="label">Maslow’s hierarchy of needs</div><h2>My <em>potential.</em></h2>
+<h3 id="tier"></h3><p id="meaning" aria-live="polite"></p>
+<a href="#time" class="forward">Compressing time →</a></div>
+<div class="sub" data-id="time" hidden><h2>Compressing <em>time.</em></h2><p>I’m ambitious, but I don’t actually know all the things I’m going to want to do with my life. That’s exactly why I’m in a hurry to learn.</p>
+<p>If I spend a year learning a skill now, I get to spend the next ten finding out where it takes me. I can change my mind a few times. And if I find something I love, I get more of my life to do it.</p>
+<label for="compress">Start later <span>Start earlier</span></label><input type="range" min="0" max="100" value="55" id="compress">
+<small>Inspired by Justin Skycak’s writing on compressing time.</small>
+<a href="#beliefs" class="forward">Back to priorities →</a></div>
+</div></div></section><section class="page" id="now" hidden>
+<div class="nowHeading"><h2>Right <em>now.</em></h2><div class="label">Salt Lake City, UT &nbsp; / &nbsp; December 2026</div></div>
+<div class="lift"><div id="note" aria-live="polite"><h3></h3><p></p></div>
+<div class="controls"><button id="backStop" aria-label="Previous stop">←</button><span id="stopCount"></span><button id="nextStop" aria-label="Next stop">→</button></div></div>
+<div id="range">
+<svg viewBox="0 0 1200 340" id="mountains" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="snowSky" x2="0" y2="1"><stop stop-color="var(--topSky)"/><stop offset="1" stop-color="var(--lowSky)"/></linearGradient>
+<linearGradient id="face" x2="0" y2="1"><stop stop-color="#4573a0"/><stop offset="1" stop-color="#b6d7e3"/></linearGradient>
+</defs><rect width="1200" height="340" fill="url(#snowSky)"/>
+<g id="starsNow"></g><g id="peaks"></g>
+<g id="pines"></g><g id="city"></g></svg><svg id="line" aria-hidden="true" viewBox="0 0 1200 340" preserveAspectRatio="none"><path d="M0 57 Q600 219 1200 17" stroke="#112439" fill="none" stroke-width="3"/><path d="M0 52 Q600 214 1200 12" stroke="#112439" fill="none"/></svg><canvas aria-hidden="true" id="snowfall"></canvas>
+<div id="car"><svg viewBox="0 0 100 125" aria-hidden="true">
+<path fill="none" stroke="#0c2433" stroke-width="6" d="M31 5h37M50 6v38M20 43h60"/>
+<path fill="#ce1834" stroke="#0c2433" stroke-width="3" d="M16 45Q50 34 84 45Q104 75 88 108Q50 125 12 108Q-4 75 16 45"/>
+<path d="M19 53H81L88 80H12Z" fill="#142f45"/><path d="M19 56H43L28 76H15Z" fill="#5897af"/>
+<path stroke="#e44343" stroke-width="4" d="M50 52V80"/>
+<text id="carNum" x="50" y="103" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="18" fill="white">01</text>
+</svg></div>
+<input type="range" min="0" max="400" value="0" step="1" id="ride" aria-label="Drag the gondola to explore what I’m doing">
+</div>
+<div id="stops" aria-label="Gondola stops"></div>
+<div class="rideHint">Drag the gondola or pick a stop</div></section>
+<footer class="page" hidden id="contact"><div class="label">05 / Get in touch</div><h2>Say <em>hello.</em></h2><div class="social"><a href="https://www.linkedin.com/in/aaron-moise-84244a205/">LinkedIn <span class="arrow">→</span></a><a href="https://github.com/Tumsifu1">GitHub <span class="arrow">→</span></a><a href="https://www.instagram.com/aaron.moise/">Instagram <span class="arrow">→</span></a><a href="#home">Back home ←</a></div></footer></main>
+<button id="miniFM" aria-label="Open Kibo FM" aria-haspopup="dialog"><i class="disc"></i></button>
+<dialog id="radio" aria-labelledby="station">
+<div class="sleeve"><div class="label" id="station">Kibo FM</div><button id="closeFM" aria-label="Close player">×</button></div>
+<div id="platter">
+<div id="vinyl"><div class="cover"><div>Tumsifu</div></div></div>
+<div id="notes" role="group" aria-label="Melody beads"></div>
+<button id="transport" aria-label="Play" title="Play"></button>
+</div>
+<h2>Tarakea <em>after hours</em></h2>
+<div class="liner">Tap a bead to change its note.</div>
+<div class="mixer"><button id="resetFM">Reset melody</button><label>Volume <input type="range" min="0" max="100" value="50" id="volume"></label></div>
+</dialog><dialog id="visa" aria-labelledby="passTitle"><div class="passportTop"><span>TUMSIFU / 01</span><button aria-label="Close passport" id="shut">×</button></div><h2 id="passTitle">Travel journal</h2><p id="tally"></p><div id="stamps"></div><button id="continueTrip">Find the next stamp →</button></dialog></body></html>

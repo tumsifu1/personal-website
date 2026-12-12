@@ -1,0 +1,73 @@
+/* The sky is the type specimen. */
+#home .onAir{background:none;box-shadow:none;color:inherit;gap:4px}
+#home #sound{padding:0 6px;gap:10px;color:inherit}
+#home #sound strong{font:italic 24px/1 Inst;letter-spacing:-.035em}
+#home #sound i{width:15px;height:24px;background:transparent;--c:#b61534}
+#home #sound i:before{border-left-color:var(--c)}
+.playing #home #sound i:before{border-color:var(--c)}
+.evening #home #sound i{--c:#ff98a5}
+.evening #home .onAir,.evening #home #alias{color:#fff9e9}
+#mix{padding:0 3px}
+#mix:before{display:none}
+#wave{display:flex;gap:2px;align-items:center;height:34px}
+#wave i{width:3px;height:var(--h);border-radius:4px;background:currentColor;transition:height .25s}
+#wave i:nth-child(5n+1){background:#be1e39}
+#wave i:nth-child(5n+3){background:#0059ad}
+#wave i:nth-child(5n+4){background:#008450}
+.playing #wave i,#mix:hover i{animation:tune .57s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes tune{from{scale:1 .32}to{scale:1 1.25}}
+#home h1{top:29%;cursor:pointer;pointer-events:auto;width:fit-content;margin:auto;user-select:none}
+#swap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#alias{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);white-space:nowrap;font:600 14px Man;letter-spacing:-.015em;padding:8px 12px}
+#alias span{margin-right:6px}
+#alias:hover span{text-decoration:underline;text-underline-offset:4px}
+#home .base{justify-content:space-between}
+#home #guide{font:500 13px Man;letter-spacing:0}
+#home #arcade{position:static;transform:none;font:italic 21px Inst}
+#home #arcade:hover{color:#ffb2b2}
+body[data-page=lab] nav{color:#fff7e5;--red:#ff8888}
+#lab.page{min-height:100svh;padding:100px 7vw 36px;color:#fff8ea;background:radial-gradient(ellipse at 76% 50%,#172139,#070810 60%);--red:#ff868b}
+#lab .subnav{border-color:#fff3;margin:0}
+.labGrid{display:grid;grid-template-columns:1fr 1.08fr;gap:5vw;align-items:center;min-height:calc(100svh - 185px);padding:24px 0}
+#lab h2{font:400 clamp(54px,min(7.4vw,11vh),128px)/.94 Inst;letter-spacing:-.045em;margin:25px 0}
+#lab h2 em{color:#ff9694}
+#lab p{max-width:42ch;line-height:1.6;font-size:clamp(15px,1.25vw,20px);color:#e0dfe4}
+#lab :is(#another,#serve,#fresh){padding:8px 0;border-bottom:1px solid;margin:12px 20px 0 0}
+#skyMap{position:relative;aspect-ratio:1;max-width:70svh;margin:auto;width:100%;touch-action:none}
+#skyMap svg{width:100%;height:100%}
+#skyMap button{position:absolute;transform:translate(-50%,-50%);font:italic clamp(18px,2vw,32px) Inst;white-space:nowrap;padding:20px 0;cursor:grab;text-shadow:0 1px 5px #000}
+#skyMap button:before{content:'✦';display:block;margin:auto;color:#ffe6aa;text-shadow:0 0 13px #fc9,0 0 28px #fb7;animation:twinkle 2.8s infinite alternate}
+#skyMap button[aria-pressed=true]{color:#ff9995}
+#skyMap button[aria-pressed=true]:before{color:#ff645a;scale:1.5}
+@keyframes twinkle{to{transform:rotate(65deg) scale(.75);opacity:.7}}
+#match{width:min(100%,48svh);margin:auto;text-align:center}
+.score{display:flex;align-items:center;justify-content:space-between;font:12px monospace;text-transform:uppercase;letter-spacing:1px}
+.score b{font:32px Inst}
+#pitch{width:100%;display:block;touch-action:none;border-radius:18px;cursor:ew-resize;margin:10px auto;box-shadow:0 24px 54px #0005}
+#call{font:italic 22px Inst}
+#board{background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 5px),#15181c;border:1px solid #fff3;border-radius:24px;padding:6%;color:#dcffe2;box-shadow:0 8px #020304,0 24px 60px #0006}
+#decimal{display:block;font:clamp(66px,9vw,145px) monospace;letter-spacing:-.08em;color:#8ffab0;text-shadow:0 0 24px #42ec8066;text-align:right;padding:5% 4%;background:#09160f;border-radius:12px;margin:6% 0}
+#bits,#ops{display:flex;gap:1.4%;justify-content:space-between}
+#bits button{flex:1;background:#30353c;border-radius:6px;padding:10px 0;box-shadow:0 4px #050505;font:18px monospace}
+#bits button[aria-pressed=true]{color:#111;background:#9cffbd}
+#bits small{display:block;font-size:10px;opacity:.75;margin-top:10px}
+#ops{margin-top:8%}
+#ops button{padding:8px;border:1px solid #fff3;border-radius:6px;font-size:14px}
+#ops button:hover{background:white;color:black}
+@media(max-width:1050px){#links,body[data-page=home] #links{gap:0}#links a{padding:10px 7px}.actions{gap:5px}}
+@media(max-width:850px){#lab.page{padding:92px 6vw 32px}.labGrid{display:flex;flex-direction:column;align-items:stretch;gap:24px}#lab h2{font-size:clamp(42px,10vw,72px);margin:12px 0}#lab h2 br{display:none}#lab h2 em{margin-left:.16em}#lab p{margin:10px 0}#guide{font-size:11px!important}#home #arcade{font-size:18px}#home .onAir{top:15%}#home h1{top:30%}#alias{top:41%;font-size:13px}}
+@media(max-height:780px){#home .onAir{top:max(79px,12.5%)}#home h1{font-size:min(18vw,20svh);top:29.5%}}
+@media(max-width:540px){#home h1{font-size:20vw}#alias{top:39%}#home #guide{max-width:48vw}#home #sound strong{font-size:21px}#lab .subnav{font-size:14px;justify-content:space-between}}
+@media(max-height:620px){#home h1{font-size:min(19vw,16svh);top:30%}#alias{top:41%}}
+#arcade small{font:16px Man}
+#ridge{display:none;position:absolute;inset:0;pointer-events:none}
+.playing #ridge{display:block;animation:appear .65s ease-out}
+#ridge svg{width:100%;height:100%}
+#string{stroke:#fff9deaf;stroke-width:1.25;vector-effect:non-scaling-stroke;fill:none;stroke-dasharray:2 4}
+#ridge button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:min(5.8vw,48px);height:44px;display:grid;place-items:center;border-radius:50%}
+#ridge button:before{content:'';width:clamp(10px,1.1vw,18px);aspect-ratio:1;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle,#0008 12%,transparent 16%),radial-gradient(circle at 35% 25%,#fff9,#fff0 41%,#0004),var(--tone);box-shadow:0 0 0 1px #fff9de,0 1px 6px #06163277;transition:scale .2s}
+#ridge button.rest:before{scale:.58;background:#19233899}
+#ridge button:is(.beat,:hover,:focus-visible):before{scale:1.42;box-shadow:0 0 0 2px ivory,0 0 12px #fffdeb}
+#ridge button.beat:after{content:'';position:absolute;width:26px;height:26px;border:1px solid #fff9d9;border-radius:50%;animation:ringOut .38s ease-out both}
+@keyframes ringOut{to{scale:2.5;opacity:0}}
+@media(max-width:850px){#ridge button{width:6vw}}
