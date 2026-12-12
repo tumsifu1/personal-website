@@ -1,8 +1,8 @@
 <!doctype html><html lang="en" class="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>Aaron Moise · Tumsifu</title><meta name="description" content="From Tarakea to Salt Lake City. Aaron Moise on engineering, sales, wrestling and learning four languages.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="main.js"></script><script defer src="play.js"></script><script defer src="beads.js"></script><script defer src="now.js"></script><script defer src="globe.js"></script><script defer src="radio.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="travel.css"><script defer src="passport.js"></script><link rel="stylesheet" href="phone.css"></head>
-<body class="evening"><nav><a class="brand" href="#home"><img src="mark.svg" width="38" alt="">Tumsifu</a><div id="links"><a href="#story"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20"/></svg>Story</a><a href="#world"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3"/></svg>World</a><a href="#beliefs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"/></svg>Beliefs</a><a href="#now"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14"/></svg>Now</a><a href="#lab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8Q5 5 9 6H15Q19 5 20 8L22 17Q21 21 17 17L15 15H9L7 17Q3 21 2 17ZM6 11H10M8 9V13M15 12H15.2M18 10H18.2"/></svg>Play</a><a href="#contact" class="mobile-contact">Get in touch</a></div>
+<link rel="preload" as="image" href="night.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="serif.woff2" crossorigin><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="main.js"></script><script defer src="play.js"></script><script defer src="beads.js"></script><script defer src="now.js"></script><script defer src="globe.js"></script><script defer src="radio.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="travel.css"><script defer src="projects.js"></script><link rel="stylesheet" href="phone.css"></head>
+<body class="evening firstNight"><nav><a class="brand" href="#home"><img src="mark.svg" width="38" alt="">Tumsifu</a><div id="links"><a href="#story"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20"/></svg>Story</a><a href="#world"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3"/></svg>World</a><a href="#beliefs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"/></svg>Beliefs</a><a href="#now"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14"/></svg>Now</a><a href="#lab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8Q5 5 9 6H15Q19 5 20 8L22 17Q21 21 17 17L15 15H9L7 17Q3 21 2 17ZM6 11H10M8 9V13M15 12H15.2M18 10H18.2"/></svg>Play</a><a href="#contact" class="mobile-contact">Get in touch</a></div>
 <div class="actions"><button id="theme" aria-label="Switch to day" title="Switch to day">☀︎</button><a class="contact" href="#contact">Get in touch <span class="arrow">→</span></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button></div></nav>
 <main>
 <header class="page" id="home">
@@ -24,8 +24,8 @@
 <div id="skyMap"><svg viewBox="0 0 500 500" aria-hidden="true"><g id="dust"></g><path id="threads" fill="none" stroke="#fdf0b994" stroke-width="1.1" stroke-dasharray="4 5"/></svg></div></div></div>
 <div class="sub" data-id="table" hidden><div class="labGrid">
 <div><div class="label">02 / Queen’s · Capstone</div><h2>Beat the<br><em>machine.</em></h2><p>For my capstone we built a robot that plays foosball. Here’s a little browser version. I’ll give you red.</p><p>Drag sideways or use ← →. You’re red. First to three wins.</p>
-<button id="serve">Serve the ball</button> <button id="fresh" hidden>Reset</button><div class="under"><button id="vision" aria-pressed="false">Show bot vision</button><a href="https://github.com/tumsifu1/RoboticFoosball" target="_blank" rel="noopener">Capstone</a></div></div>
-<div id="match"><div class="score"><span>Bot · Blue</span><b id="score" aria-live="polite">0 : 0</b><span>You · Red</span></div><canvas id="pitch" width="720" height="900" tabindex="0" aria-label="Foosball pitch. Drag left or right or use the arrow keys."></canvas><div id="call" aria-live="polite">Your serve</div></div>
+<button id="serve">Serve the ball</button> <button id="fresh" hidden>Reset</button><div class="under"><button id="vision" aria-pressed="false">Show ball path</button><a href="https://github.com/tumsifu1/RoboticFoosball" target="_blank" rel="noopener">Capstone</a></div></div>
+<div id="match"><div class="score"><span>Bot · Blue</span><b id="score" aria-live="polite">0 : 0</b><span>You · Red</span></div><canvas id="pitch" width="720" height="900" tabindex="0" aria-label="Foosball pitch. Drag left or right or use the arrow keys."></canvas><div id="prediction" hidden>Gold marks where the ball will reach the next row if it keeps travelling.</div><div id="call" aria-live="polite">Your serve</div></div>
 </div></div>
 <div class="sub" data-id="chip" hidden><div class="labGrid">
 <div><div class="label">03 / Queen’s · Computer engineering</div><h2>Eight little<br><em>switches.</em></h2><p>I designed a RISC processor at Queen’s. Here’s a tiny model of one part of it. A row of switches holds a number. Give it an instruction and watch the bits change.</p>
@@ -35,21 +35,19 @@
 <section class="page" id="story" hidden><div class="storyhead"><div class="label">01 / My story</div><h2>How I<br> got <em>here.</em></h2>
 <div class="turn"><button aria-label="Previous chapter" id="prev">←</button><span id="count"></span><button aria-label="Next chapter" id="next">→</button></div><div id="chapters"></div></div>
 <div class="deck"><div class="behind"></div><article aria-live="polite" id="chapter"></article></div></section>
-<section class="page" id="world" hidden><div class="subnav"><a href="#world">Globe</a><a href="#airports">Airports</a><a href="#languages">Languages</a></div><div class="sub" data-id="world"><div class="spread atlas"><div><h2>14 countries.<br> <em>So far.</em></h2><div class="boarding"><button id="hunt">Play the globe</button><button id="book">Passport · 0/14</button></div><div id="clueBox" hidden><div class="label" id="leg"></div><p id="question"></p><div id="feedback" aria-live="polite"></div><button id="skip">Skip clue →</button></div><p id="explore">Drag the globe or pick a country.</p><div id="places"></div><p id="memory" aria-live="polite"></p></div><canvas id="earth" width="920" height="920" aria-label="Globe with my fourteen visited countries highlighted"></canvas></div>
+<section class="page" id="world" hidden><div class="subnav"><a href="#world">Globe</a><a href="#airports">Airports</a><a href="#languages">Languages</a></div><div class="sub" data-id="world"><div class="spread atlas"><div><h2>14 countries.<br> <em>So far.</em></h2><p id="explore">Spin the globe or choose a country.</p><select id="pickCountry" aria-label="Choose a country"></select><div id="places"></div><p id="memory" aria-live="polite"></p></div><canvas id="earth" width="920" height="920" aria-label="Globe with my fourteen visited countries highlighted"></canvas></div>
 </div><div class="sub" data-id="airports" hidden><div class="terminal">
 <div><h2>My top <em>five.</em></h2><div class="boardhead label"><span>Rank</span><span>Airport</span><span>Local time</span></div><ol id="flights"></ol></div>
 <article class="tag" aria-live="polite"><div class="stub"><span class="label">Aaron Moise</span><span id="rank"></span></div><div class="ticket"><div id="airportCode"></div><div id="airportName"></div><svg id="view" viewBox="0 0 420 144" aria-hidden="true"></svg><p id="opinion"></p></div><div class="barcode" aria-hidden="true"></div></article>
 </div></div><div class="sub" data-id="languages" hidden><div class="spread language"><h2>Four<br><em>languages.</em></h2><div id="bars"></div></div></div></section>
-<section class="page" id="beliefs" hidden><div class="subnav"><a href="#beliefs">Priorities</a><a href="#journey">Journey</a><a href="#agency">Agency</a><a href="#potential">Potential</a><a href="#time">Time</a></div>
+<section class="page" id="beliefs" hidden><div class="subnav"><a href="#journey">Journey</a><a href="#agency">Agency</a><a href="#potential">Potential</a><a href="#time">Time</a></div>
 <div class="threads">
 <div class="loom"><div class="weave"><canvas id="beads" width="1100" height="1100" aria-label="Interactive beadwork inspired by my Maasai heritage"></canvas>
 <div id="pyramid" role="group" aria-label="Explore Maslow’s hierarchy" hidden></div>
-<div id="triad"><button>Health</button><button>Mission</button><button>People</button></div>
+
 <button id="trail" hidden>Follow the trail ↑</button></div></div>
 <div class="essays">
-<div class="sub" data-id="beliefs">
-<h2>One free <em>evening.</em></h2><p id="dilemma"></p><div id="choices"></div><p id="verdict" aria-live="polite"></p><button id="againDay" hidden>Try another evening ↻</button><blockquote>“Three things in life – your health, your mission, and the people you love. That’s it.”<cite>Naval Ravikant</cite></blockquote><p id="priority" aria-live="polite" hidden></p>
-<a class="forward" href="#journey">The journey →</a></div>
+
 <div class="sub" data-id="journey" hidden><h2>The journey is <em>absolutely</em> the reward.</h2>
 <div id="hike" aria-live="polite"><p>Ask me how I ended up on the wrestling team and I’ll start telling you about a guy who kept inviting me to practice. Ask me about a place I’ve been and chances are I’ll tell you about somebody I met there.</p>
 <p>I have pretty big ambitions. I also know who I’ll be talking about when I get there.</p></div>
@@ -61,10 +59,10 @@
 <h3 id="tier"></h3><p id="meaning" aria-live="polite"></p>
 <a href="#time" class="forward">Compressing time →</a></div>
 <div class="sub" data-id="time" hidden><h2>Compressing <em>time.</em></h2><p>I’m ambitious, but I don’t actually know all the things I’m going to want to do with my life. That’s exactly why I’m in a hurry to learn.</p>
-<p>If I spend a year learning a skill now, I get to spend the next ten finding out where it takes me. I can change my mind a few times. And if I find something I love, I get more of my life to do it.</p>
+<p>A year spent learning a skill now gives me the next ten to see where it takes me. If I love it, I get more of my life to do it.</p>
 <label for="compress">Start later <span>Start earlier</span></label><input type="range" min="0" max="100" value="55" id="compress">
-<small>Inspired by Justin Skycak’s writing on compressing time.</small>
-<a href="#beliefs" class="forward">Back to priorities →</a></div>
+<small>Inspired by Justin Skycak.</small>
+<a href="#beliefs" class="forward">Back to the journey →</a></div>
 </div></div></section><section class="page" id="now" hidden>
 <div class="nowHeading"><h2>Right <em>now.</em></h2><div class="label">Salt Lake City, UT &nbsp; / &nbsp; December 2026</div></div>
 <div class="lift"><div id="note" aria-live="polite"><h3></h3><p></p></div>
@@ -99,4 +97,4 @@
 <h2>Tarakea <em>after hours</em></h2>
 <div class="liner">Tap a bead to change its note.</div>
 <div class="mixer"><button id="resetFM">Reset melody</button><label>Volume <input type="range" min="0" max="100" value="50" id="volume"></label></div>
-</dialog><dialog id="visa" aria-labelledby="passTitle"><div class="passportTop"><span>TUMSIFU / 01</span><button aria-label="Close passport" id="shut">×</button></div><h2 id="passTitle">Travel journal</h2><p id="tally"></p><div id="stamps"></div><button id="continueTrip">Find the next stamp →</button></dialog></body></html>
+</dialog></body></html>

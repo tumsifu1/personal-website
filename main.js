@@ -10,6 +10,8 @@ const story=[
 ['Wrestling','Queen’s varsity · 82 kg','One year left. Why not?','I played basketball and volleyball in high school. Going into my last year of university I wanted to compete again. I’d never wrestled.','I was doing Brazilian jiu-jitsu when the wrestling coach started asking me to join in. I kept showing up all summer, lifted, tried out and made the team. I got to compete in several tournaments. Sadly, I got injured near the end of the season.'],
 ['Redo','Salt Lake City · 2025 to 2026','Four suitcases','After graduation, I packed my life into four suitcases and moved to Utah to join a startup called Redo. I wanted more opportunity. I started as a sales engineer, became a founding account executive and eventually worked in partnerships with agencies and technology companies in the Shopify ecosystem.','I’m technical and I’m a people person. I didn’t sit down one day and decide I was going into sales. It almost felt like the market pulled me into it.'],
 ['Namespace','Founding account executive · 2026 to now','Back to builds','At Namespace I talk to engineering teams about how much time they spend waiting for their software to build and their tests to run. I remember being on the other side of that conversation at Ericsson.','I want to start a company of my own one day. Right now, I’m learning as much as I can.']]
+const phone=matchMedia('(max-width:850px)')
+history.scrollRestoration='manual'
 let index=0
 const pad=n=>String(n).padStart(2,'0')
 const palette=['#b71830','#17489b','#006543','#151d23']
@@ -41,6 +43,7 @@ const pages=[...document.querySelectorAll('.page')]
 let active='home'
 function route(){
  let name=location.hash.slice(1)||'home'
+ if(name==='beliefs')name='journey'
  const sub=[...document.querySelectorAll('.sub')].find(e=>e.dataset.id===name)
  let target=sub?.closest('.page')||pages.find(e=>e.id===name)||$('home')
  const dir=pages.indexOf(target)>=pages.indexOf($(active))?1:-1
@@ -50,18 +53,19 @@ function route(){
  document.querySelectorAll('nav a,.subnav a').forEach(el=>{if(el.hash==='#'+(el.closest('nav')?active:name))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
  $('pyramid').hidden=name!=='potential'
  $('trail').hidden=name!=='journey'
- $('triad').hidden=name!=='beliefs'
+
  $('beads').dataset.view=name
+ if(name==='world')window.openGlobe?.()
  document.body.dataset.page=active;document.body.dataset.view=name
  $('links').classList.remove('open');$('menu').setAttribute('aria-expanded','false')
- window.scrollTo(0,0)
- if(!reduced&&(sub||target).animate)(sub||target).animate([{opacity:.1,transform:'translateX('+dir*50+'px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
- if(active==='home'){resize();if(reduced)flock(0)}
+ window.scrollTo({top:0,left:0,behavior:'instant'})
+ if(!reduced&&!phone.matches&&(sub||target).animate)(sub||target).animate([{opacity:.1,transform:'translateX('+dir*50+'px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
+ if(active==='home'){resize();if(!skyFrame&&!reduced)skyFrame=requestAnimationFrame(flock);else if(reduced)flock(0)}
 }
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',a.hash);route()})
 window.onpopstate=route
 window.addEventListener('keydown',e=>{
- if($('visa').open||e.target.tagName==='SELECT'||$('radio').open||location.hash==='#table'&&e.key.startsWith('Arrow'))return
+ if(e.target.tagName==='SELECT'||$('radio').open||location.hash==='#table'&&e.key.startsWith('Arrow'))return
  if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='Escape'){location.hash='home';return}
  if(!['ArrowRight','ArrowLeft'].includes(e.key))return
@@ -94,14 +98,15 @@ function light(t){
  transition=phase===goal?0:requestAnimationFrame(light);if(reduced)flock(t)
 }
 $('theme').onclick=()=>{
+ document.body.classList.remove('firstNight')
  goal=1-goal
  const label=goal?'Switch to day':'Switch to night'
  $('theme').title=label;$('theme').setAttribute('aria-label',label)
  $('theme').textContent=goal?'☀︎':'☾'
  if(!transition){stamp=performance.now();light(stamp)}
 }
-const pinpoints=Array.from({length:210},()=>[Math.random(),Math.random()*.44,Math.random()*6.28,Math.random()*2.4+.6])
-const glints=Array.from({length:44},()=>[Math.random(),.71+Math.random()*.145,Math.random()*6.28])
+const pinpoints=Array.from({length:phone.matches?95:210},()=>[Math.random(),Math.random()*.44,Math.random()*6.28,Math.random()*2.4+.6])
+const glints=Array.from({length:phone.matches?16:44},()=>[Math.random(),.71+Math.random()*.145,Math.random()*6.28])
 function starfield(t){
  const dark=smooth(.51,.98,phase)
  if(!dark)return
@@ -139,11 +144,18 @@ function starfield(t){
  p.restore()
 }
 let cv=$('birds'),p=cv.getContext('2d'),dx=0,dy=0
-function resize(){cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2}
+let skyFrame=0,starScale=2,lastSky=-100
+function resize(){
+ if(active!=='home')return
+ starScale=phone.matches?1.35:Math.min(2,devicePixelRatio||1)
+ const w=Math.round(cv.clientWidth*starScale),h=Math.round(cv.clientHeight*starScale)
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;lastSky=-100}
+}
 resize();addEventListener('resize',resize)
-if(!reduced){$('home').onpointermove=e=>{if(dragPeak)return;dx=(e.clientX/innerWidth-.5)*12;dy=(e.clientY/innerHeight-.5)*9;document.querySelector('.scene').style.transform='translate('+dx+'px,'+dy+'px) scale(1.02)'}}
+if(!reduced){$('home').onpointermove=e=>{if(dragPeak||e.pointerType==='touch')return;dx=(e.clientX/innerWidth-.5)*12;dy=(e.clientY/innerHeight-.5)*9;document.querySelector('.scene').style.transform='translate('+dx+'px,'+dy+'px) scale(1.02)'}}
 const showers=[],birds=[];function flock(t){
- if(active==="home" && scrollY<cv.clientHeight){
+ if(active==="home" && scrollY<cv.clientHeight&&(reduced||t-lastSky>=30)){
+ lastSky=t
  p.clearRect(0,0,cv.width,cv.height);starfield(t);p.globalAlpha=1-smooth(.29,.64,phase);p.strokeStyle=getComputedStyle(document.body).color;p.lineWidth=2.6
  for(let j=birds.length-1;j>=0;j--){
  const [x,y,start,u,v]=birds[j],age=(t-start)/4
@@ -157,8 +169,8 @@ for(let i=0;i<7;i++){
  let l=8+6*Math.cos(7*i)+innerWidth*.004,h=l*(.36+.35*Math.sin(t/370+5*i))
  p.beginPath();p.moveTo(a-l,b-h);p.quadraticCurveTo(a-l*.45,b-h-3,a,b);p.quadraticCurveTo(a+l*.46,b-h-4,a+l,b-h);p.stroke()
  }p.globalAlpha=1}
- if(!reduced)requestAnimationFrame(flock)
-}route();light(0);flock(0)
+ if(!reduced&&active==='home')skyFrame=requestAnimationFrame(flock);else skyFrame=0
+}route();light(0)
 
 $('home').addEventListener('click',e=>{
  if(e.target.closest('a,.onAir,.animal,#summit,#ridge,#alias,h1')||reduced)return
@@ -167,7 +179,7 @@ $('home').addEventListener('click',e=>{
   if(showers.length>12)showers.shift()
   return
  }
- for(let i=0;i<7;i++)birds.push([e.clientX*2,e.clientY*2,performance.now(),Math.random()*4-2,Math.random()*1.5+.4])
+ for(let i=0;i<7;i++)birds.push([e.clientX*starScale,e.clientY*starScale,performance.now(),Math.random()*4-2,Math.random()*1.5+.4])
  if(birds.length>56)birds.splice(0,birds.length-56)
 })
 const observe=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)))
@@ -225,8 +237,9 @@ let dragPeak=null
  summit.onclick=e=>{if(!e.detail)world.click()}
  let flight
  world.addEventListener('click',e=>{
-  if(active!=='home'||reduced||e.metaKey||e.ctrlKey||flight)return
+  if(active!=='home'||phone.matches||reduced||e.metaKey||e.ctrlKey||flight)return
   e.stopPropagation();e.preventDefault()
+  openGlobe()
   const earth=$('earth'),globe=document.createElement('canvas')
   globe.id='summitGlobe';globe.width=earth.width;globe.height=earth.height
   globe.getContext('2d').drawImage(earth,0,0)

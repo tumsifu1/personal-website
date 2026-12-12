@@ -1,10 +1,12 @@
 ;(()=>{
+function mount(){
+ observer.disconnect()
 const stops=[
- ['Snow','The moment between turns.','I’ve been thinking a lot about the split second when my snowboard goes flat between edges. I want that change to feel effortless. Having Park City and Brighton this close to Salt Lake City helps.'],
+ ['Snow','The moment between turns.','There’s a split second when my snowboard goes flat between edges. I’m trying to make that moment feel effortless.'],
  ['Work','Work.','A founding account executive helping build a startup.'],
  ['Languages','Two conversations at once.','I’m reading L’Étranger in French. In Spanish, I’d love to get through a conversation without spending half of it rehearsing what I’m going to say next.'],
- ['Strength','Strength.','I’m always active in the gym.'],
- ['New York','June 2027, if all goes to plan.','I’m planning to move to New York. The part I’m most excited about is all the people I haven’t met yet. The part I’ll miss most about Utah is right here in the background.']
+ ['Strength','Strength.','I go to the gym because it’s the foundation for everything else. You’ve got to take care of yourself before you can take care of the rest.'],
+ ['New York','June 2027, if all goes to plan.','I’m moving to New York for the people I haven’t met yet. What I’ll miss most about Utah is right here in the background.']
 ]
 const skies=[['#81bded','#f4f1df'],['#f5ab87','#ffe8bc'],['#9ab4dc','#ffcebf'],['#5d6eb0','#ffbd82'],['#1f3260','#f5958a']]
 let seed=388
@@ -23,7 +25,7 @@ for(let [x,y,w] of [[80,87,259],[370,60,250],[710,94,241],[1110,67,284],[510,140
 for(let j=0;j<3;j++){
  let color=['#386882','#1c435f','#0a273e'][j],height=x=>239+42*j+Math.sin(x/232+j*1.8)*34
  let ridge='M-10 355'
- for(let x=-10;x<=1220;x+=5){
+ for(let x=-10;x<=1220;x+=phone.matches?12:5){
   const y=height(x),h=(.4+rnd())*(13+14*j)
   ridge+='L'+x+' '+y
   trees+='<path fill="'+color+'" transform="translate('+x+' '+y+') scale('+h/100+')" d="M0 -100L-16 -57H-9L-23 -29H-14L-29 3H29L14 -29H23L9 -57H16Z"/>'
@@ -39,7 +41,7 @@ for(let i=0;i<33;i++){
  for(let j=1;j<h/8;j++)if(rnd()>.35)silhouette+='<rect x="'+(x+3)+'" y="'+(342-h+j*7)+'" width="6" height="1.2" fill="#ffcd7b"/>'
 }
 $('city').innerHTML=silhouette+'<path fill="#09192c" d="M850 340V203H856V182H861V162H865V145H872L874 87 876 145H883V162H887V182H892V203H898V340ZM1068 340L1073 144H1083L1085 85 1087 144H1097L1102 340Z"/><path stroke="#ffd487" stroke-dasharray="3 4" stroke-width="2" d="M866 187V315M874 187V315M882 187V315M1080 151V315M1090 151V315"/>'
-const snow=$('snowfall'),ctx=snow.getContext('2d'),flakes=Array.from({length:100},()=>[rnd(),rnd(),.2+rnd()*.75])
+const snow=$('snowfall'),ctx=snow.getContext('2d'),flakes=Array.from({length:phone.matches?44:100},()=>[rnd(),rnd(),.2+rnd()*.75])
 let snowFrame
 function fall(t){
  snowFrame=null
@@ -51,7 +53,7 @@ function fall(t){
  }
  snowFrame=requestAnimationFrame(fall)
 }
-snow.width=1800;snow.height=550
+snow.width=phone.matches?760:1400;snow.height=phone.matches?390:500
 function wake(){if(!snowFrame&&active==='now')snowFrame=requestAnimationFrame(fall)}
 new MutationObserver(wake).observe(document.body,{attributes:true,attributeFilter:['data-page']})
 document.addEventListener('visibilitychange',wake);wake()
@@ -84,7 +86,7 @@ function update(value){
  $('carNum').textContent=pad(n+1)
  input.setAttribute('aria-valuetext',stops[n][0])
  note.children[0].textContent=stops[n][1];note.children[1].textContent=stops[n][2]
- if(!reduced)note.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:340})
+ if(!reduced&&!phone.matches)note.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:340})
  Array.from($('stops').children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
 }
 function select(n){
@@ -121,4 +123,8 @@ input.onkeydown=e=>{
  if(/^Arrow/.test(e.key)){e.preventDefault();select(current+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1))}
 }
 select(0)
+}
+const observer=new MutationObserver(()=>{if(active==='now')mount()})
+if(active==='now')mount()
+else observer.observe(document.body,{attributes:true,attributeFilter:['data-page']})
 })()

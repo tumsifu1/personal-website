@@ -54,7 +54,7 @@ title.onclick=$('alias').onclick=alias
 const ideas=[
  ['Swahili',25,20,'Swahili was the first language I spoke. If I learn it again as an adult, how much of it will feel like remembering?'],
  ['Snow',72,16,'There’s a split second on a snowboard when the board goes flat between edges. I could spend an entire day trying to get that one moment right.'],
- ['Compute',80,55,'An engineer pushes a commit. Somewhere a machine starts doing work. I want to know who picked that machine, how fast it woke up and what it was doing a second ago.'],
+ ['Technology',77,55,'I want to see things happen in my lifetime that sound ridiculous today. One of my favourite things about technology is watching something go from “there’s no way” to “of course we can do that.”'],
  ['Time',53,81,'I’m convinced the journey is the reward. I’m also in a huge hurry. I think about that a lot.'],
  ['Spanish',20,67,'I started learning Spanish in Salento. My favourite measure of progress is how long I can talk before I have to rehearse the next sentence in my head.'],
  ['Agency',48,43,'I love people who make things happen. Who’s the person in your group who actually gets everyone on the plane?']
@@ -136,7 +136,7 @@ function intercept(){
  return vy<0&&y>233?bounceX(x+vx*(233-y)/vy):x
 }
 $('vision').onclick=()=>{
- vision=!vision;$('vision').textContent=vision?'Hide bot vision':'Show bot vision'
+ vision=!vision;$('vision').textContent=vision?'Hide ball path':'Show ball path';$('prediction').hidden=!vision
  $('vision').setAttribute('aria-pressed',vision);draw()
 }
 function draw(){
@@ -146,10 +146,11 @@ function draw(){
  g.strokeRect(165,-5,390,125);g.strokeRect(165,780,390,125)
  g.beginPath();g.arc(360,450,112,0,7);g.stroke();g.fillStyle='#fff6da88';g.fillRect(22,448,676,4)
  for(let p of [0,880])box(240,p,240,20,4,'#061819')
- if(vision&&vy<0&&y>233){
+ if(vision){
+  const end=vy<0?(y>233?233:19):(y<667?667:881),dx=live?vx/vy:0
   g.save();g.strokeStyle='#ffe58a';g.setLineDash([9,9]);g.beginPath();g.moveTo(x,y)
-  for(let i=1;i<=80;i++){const h=y+(233-y)*i/80;g.lineTo(bounceX(x+vx*(h-y)/vy),h)}
-  g.stroke();circle(intercept(),233,10,'#ffe58a');g.restore()
+  for(let i=1;i<=80;i++){const h=y+(end-y)*i/80;g.lineTo(bounceX(x+dx*(h-y)),h)}
+  g.stroke();circle(bounceX(x+dx*(end-y)),end,10,'#ffe58a');g.restore()
  }
  rod(bot,174,'#1679ee');rod(player,726,'#e33042')
  circle(x+5,y+9,20,'#00161566');circle(x,y,19,'#bea978');circle(x-1,y-3,17,'#fff7e0');circle(x-5,y-9,6,'white')

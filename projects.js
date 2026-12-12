@@ -1,98 +1,4 @@
 ;(()=>{
-const {countries,visit,redraw}=window.atlasAPI
-const clues=[
- 'My first language was Swahili. I was born just below Kilimanjaro. Where?',
- 'One semester in Delaware, the next in New Brunswick. Which country did I eventually call home?',
- 'I brought four suitcases to Utah to join a startup. Where did I land?',
- 'I started learning Spanish in Salento and was there during a major earthquake.',
- 'I spent two weeks learning Spanish in the capital, a city that shares its name with the country.',
- 'I go to Zürich to see my team. Which country am I flying to?',
- 'I keep going back to Lisbon. Ask me about the Goodmorning Solo Traveller Hostel.',
- 'I spent three weeks backpacking here. Best three weeks of my life.',
- 'Fête de la Musique. Take me to the country where it started.',
- 'Find the boot in the Mediterranean.',
- 'One of the cleanest countries I’ve visited. Its capital is Kigali.',
- 'Find Tanzania’s neighbour with Nairobi as its capital.',
- 'Schiphol is my second-favourite airport. Where are we landing?',
- 'Carnival, São Paulo and my favourite country in the world.'
-]
-const codes=['TZ','CA','US','CO','MX','CH','PT','ES','FR','IT','RW','KE','NL','BR']
-const find=id=>countries.findIndex(c=>c[0]===id)
-let stamps=[]
-try{stamps=[...new Set(JSON.parse(localStorage.getItem('tumsifu.routes')||'[]'))].filter(n=>find(n)>=0)}catch{}
-let playing=false,asking=-1,solved=false,from=countries[0],route=null
-function log(){
- $('book').textContent='Passport · '+stamps.length+'/14'
- $('tally').textContent=stamps.length===14?'All 14 countries stamped. You made it!':stamps.length+' of 14 stamps collected. Solve a clue to earn each stamp.'
- $('stamps').replaceChildren()
- for(const [i,c] of countries.entries()){
-  const b=document.createElement('button'),order=stamps.indexOf(c[0])
-  b.disabled=order<0
-  b.innerHTML=order<0?'✧':'<small>ENTRY '+pad(order+1)+'</small><b>'+codes[i]+'</b>'+c[1]
-  b.style.setProperty('--tilt',((i*13)%23-11)+'deg')
-  b.onclick=()=>{$('visa').close();mode(false);visit(c)}
-  $('stamps').append(b)
- }
- $('continueTrip').textContent=stamps.length===14?'Replay clues · keep stamps ↻':'Find the next stamp →'
-}
-log()
-let replay=[]
-function next(){
- const pool=replay.length?replay:countries.filter(c=>!stamps.includes(c[0]))
- if(!pool.length){mode(false);$('visa').showModal();return}
- const options=pool.filter(c=>find(c[0])!==asking&&c!==from)
- const choice=options.length?options:pool
- asking=find(choice[Math.floor(Math.random()*choice.length)][0]);solved=false
- $('leg').textContent='Find the country · '+(replay.length?15-replay.length:stamps.length+1)+' / 14'
- $('question').textContent=clues[asking]
- $('feedback').textContent='Pick a country on the globe or in the list.'
- $('memory').hidden=true
- $('skip').textContent='Skip clue →'
- $('skip').disabled=pool.length===1
-}
-function mode(on){
- playing=on
- $('hunt').textContent=on?'Explore freely':'Play the globe'
- $('explore').hidden=on;$('clueBox').hidden=!on;$('memory').hidden=on
- document.querySelector('.atlas').classList.toggle('hunting',on)
- if(on)next()
-}
-function begin(){
- replay=stamps.length===14?[...countries]:[]
- mode(true)
-}
-$('hunt').onclick=()=>playing?mode(false):begin()
-$('skip').onclick=next
-$('book').onclick=()=>$('visa').showModal()
-$('shut').onclick=()=>$('visa').close()
-$('continueTrip').onclick=()=>{$('visa').close();if(!playing||stamps.length===14)begin();else if(solved)next()}
-window.choosePlace=id=>{
- const dest=countries[find(id)]
- if(playing){
-  if(solved)return true
-  if(find(id)!==asking){
-   $('feedback').textContent=dest[1]+' is a different stop. Try '+['Africa','North America','North America','South America','North America','Europe','Europe','Europe','Europe','Europe','Africa','Africa','Europe','South America'][asking]+'.'
-   return true
-  }
-  solved=true;replay=replay.filter(c=>c!==dest)
-  if(!stamps.includes(id))stamps.push(id)
-  try{localStorage.setItem('tumsifu.routes',JSON.stringify(stamps))}catch{}
-  log()
-  $('feedback').textContent='✓ '+dest[1]+' stamped'
-  $('memory').hidden=false
-  $('skip').disabled=false
-  $('skip').textContent=stamps.length===14&&!replay.length?'Open completed passport':'Next flight →'
-  if(!reduced)$('book').animate([{transform:'scale(1.28) rotate(-8deg)'},{transform:'none'}],{duration:460})
- }
- if(dest!==from)route=[from.slice(2,4),dest.slice(2,4)]
- from=dest
- return false
-}
-window.drawRoute=(ctx,path,projection,lon,lat)=>{
- if(!route)return
- ctx.save();ctx.beginPath();path({type:'LineString',coordinates:route})
- ctx.strokeStyle='#ffe7a0';ctx.lineWidth=3.8;ctx.setLineDash([9,8]);ctx.stroke();ctx.restore()
-}
 // The ALU model implements a subset of the public Verilog operations.
 const operations=[
  ['Multiply',15,(a,b)=>a*b],['Add',3,(a,b)=>(a+b)&0xffffffffn],['Subtract',4,(a,b)=>(a-b)&0xffffffffn],['AND',5,(a,b)=>a&b],['OR',6,(a,b)=>a|b],['Shift right',7,(a,b)=>a>>b],['NOT B',18,(a,b)=>(~b)&0xffffffffn],['Negate B',17,(a,b)=>(-b)&0xffffffffn]
@@ -197,7 +103,7 @@ window.cardPlay=(i,card)=>{
     hint(i===3?answer.join(' → '):'Exactly. '+v+'.')
     box.querySelectorAll('button:not(.finish)').forEach(b=>b.disabled=true)
     const id=[834,840,124,124][i]
-    link('See it on the globe','world').onclick=()=>{if(!$('clueBox').hidden)$('hunt').click();atlasAPI.visit(atlasAPI.countries.find(c=>c[0]===id))}
+    link('See it on the globe','world').onclick=()=>{openGlobe();atlasAPI.visit(atlasAPI.countries.find(c=>c[0]===id))}
    }))
   }
   button('Back to story',close).className='finish'
@@ -205,33 +111,4 @@ window.cardPlay=(i,card)=>{
  close()
 }
 cardPlay(index,$('chapter'))
-})()
-;(()=>{
-const scenes=[
- ['Your friend just landed in town. You’re halfway through a project and you’ve slept five hours. What gets tonight?', ['Call it an early night','Finish the project','Pick them up']],
- ['It’s the first powder day of the season. You’ve got a free morning and three good reasons to get up.', ['Catch first chair','Build that prototype','Make breakfast for friends']],
- ['You get three hours back because a flight is delayed. What do you do first?', ['Take a long walk','Practise Spanish','Call home']]
-]
-let round=0
-function deal(){
- const [prompt,answers]=scenes[round]
- $('dilemma').textContent=prompt;$('verdict').textContent='';$('againDay').hidden=true
- $('choices').replaceChildren()
- answers.forEach((answer,i)=>{
-  const b=document.createElement('button');b.textContent=answer
-  b.onclick=()=>{
-   const ring=$('triad').children[i]
-   if(ring.getAttribute('aria-pressed')!=='true')ring.click()
-   $('choices').replaceChildren()
-   $('verdict').textContent='You picked '+ring.textContent.toLowerCase()+'.'
-   $('againDay').hidden=false
-  }
-  $('choices').append(b)
- })
-}
-$('againDay').onclick=()=>{
- const chosen=$('triad').querySelector('[aria-pressed=true]');if(chosen)chosen.click()
- round=(round+1)%scenes.length;deal()
-}
-deal()
 })()

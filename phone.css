@@ -51,18 +51,13 @@ body main #story{display:flex;flex-direction:column;justify-content:flex-start;a
 #chapter small{padding-top:18px;font-size:12px}
 #chapter p{margin-top:12px;line-height:1.44;font-size:16px}
 .chapterGame{margin-top:12px}
-.chapterGame :is(button,a),.under :is(button,a),#choices button,#againDay,#hunt,#book,#skip,#ops button,.social a{min-height:44px}
+.chapterGame :is(button,a),.under :is(button,a),#ops button,.social a{min-height:44px}
 body .subnav,#beliefs .subnav,#lab .subnav{gap:10px;margin-bottom:10px;justify-content:space-between;font-size:clamp(12px,3.3vw,15px);scrollbar-width:none}
 body .subnav a{min-height:44px;display:grid;place-items:center;padding:0}
 .atlas{display:flex;flex-direction:column;gap:0}
 .atlas>div{display:contents}
 .atlas h2{font-size:clamp(36px,10.3vw,56px);order:0;margin:7px 0 0}
 .atlas h2 em{margin-left:.18em}
-.atlas .boarding{order:1;margin:12px 0 6px;gap:8px}
-#clueBox{order:2;padding:9px 0}
-#clueBox p{font-size:24px;margin:6px 0}
-#feedback{display:inline-block;max-width:68%;vertical-align:middle}
-#skip{font-size:13px;margin:0 0 0 5px}
 #earth{order:3;width:min(80vw,37svh);touch-action:none}
 #memory{order:4;margin:8px 0 12px}
 #explore{order:5;margin:0 0 8px;font-size:14px}
@@ -105,9 +100,9 @@ body .subnav a{min-height:44px;display:grid;place-items:center;padding:0}
 #now #note p{font-size:16px;line-height:1.45}
 #now #stops button{font-size:12px;min-width:42px}
 #now #range{touch-action:pan-y}
-#radio #closeFM,#visa #shut,#resetFM{min-width:44px;min-height:44px}
+#radio #closeFM,#resetFM{min-width:44px;min-height:44px}
 }
-@media(max-width:365px){#chapter{padding:20px}#home .moon{right:4%}#beliefs .subnav{gap:6px}#story .turn{gap:3px}#story .turn button{width:40px;height:40px}#now #stops button{font-size:11px}#book,#hunt{font-size:13px}}
+@media(max-width:365px){#chapter{padding:20px}#home .moon{right:4%}#beliefs .subnav{gap:6px}#story .turn{gap:3px}#story .turn button{width:40px;height:40px}#now #stops button{font-size:11px}}
 @media(max-height:510px) and (orientation:landscape){#home{min-height:390px}#home .onAir{top:17%}#home h1{font-size:58px;top:31%}#home #alias{top:42%}#home #guide{font-size:12px!important}}
 @media(max-width:850px){
 #lab [data-id=table] .labGrid{row-gap:5px!important;padding-top:0}
@@ -119,7 +114,6 @@ body .subnav a{min-height:44px;display:grid;place-items:center;padding:0}
 #contact .social{gap:15px}
 #contact .social a{display:flex;align-items:center}
 body:not([data-page=home]) #miniFM{bottom:calc(var(--foot) + 4px);right:5px}
-#stamps button{word-break:normal;overflow-wrap:anywhere}
 #notes button{min-width:0;min-height:0}
 #earth{max-width:100%}
 #lab #skyMap{touch-action:pan-y}
@@ -151,4 +145,103 @@ body[data-view=table] #lab .subnav{display:none}
 #lab [data-id=table] .labGrid p:first-of-type{display:none}
 #lab [data-id=table] .labGrid .under{margin:0}
 #lab #serve{width:100%}
+}
+
+/* Paint the opening scene first. Load other skies when the theme is used. */
+.firstNight #home .scene,.firstNight #home .dusk{background-image:none}
+.firstNight #home .night{opacity:1;mask-image:none}
+.firstNight #home{background:#030a1c}
+.firstNight .cover{background-image:url(night.webp)}
+.essays [data-id=beliefs] blockquote{font-size:clamp(34px,4.4vw,78px)}
+#prediction{margin:0 auto 5px;max-width:34ch}
+@media(max-width:850px){
+ html{scroll-behavior:auto}
+ body[data-page=home]{overflow:hidden;height:100vh;height:100dvh}
+ body[data-page=home] main{height:100%}
+ body[data-page=home] #home{min-height:0;height:calc(100% - var(--foot));overflow:hidden;isolation:isolate;touch-action:manipulation}
+ #home .scene{animation:none}
+ #home .onAir{top:max(calc(var(--cap) + 18px),15%)}
+ #home h1{top:max(29%,calc(var(--cap) + 75px));font-size:min(21vw,12svh)}
+ #home #alias{top:max(39%,calc(var(--cap) + 121px))}
+ #home .moon{top:max(14%,calc(var(--cap) + 6px))}
+ #home .base{height:11%}
+ #home #guide{font-size:12px!important}
+ #home .animal svg{transition:none}
+ #home .animal:hover svg{transform:none}
+ #home .animal,#home #summit{touch-action:none}
+ #home #summit{z-index:0}
+ #range,#now,#note,.lift,.atlas{overflow-anchor:none}
+ body main #now.page{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;grid-template-rows:auto auto auto auto auto;gap:6px;padding-bottom:calc(var(--foot) + 12px);min-height:0}
+ #now .nowHeading{grid-row:1;align-items:baseline;margin:0 0 6px}
+ #now .nowHeading h2{font-size:clamp(34px,5.5svh,58px);margin:4px 0}
+ #now .nowHeading .label{font-size:10px;letter-spacing:.04em}
+ #now .lift{display:contents}
+ #now #range{grid-row:2;width:100%;height:clamp(133px,29svh,340px);isolation:isolate}
+ #now #stops{grid-row:3;gap:0}
+ #now #stops button{padding:8px 0;min-height:48px}
+ #now .controls{grid-row:4}
+ #now #note{grid-row:5;align-self:start;max-width:none;padding-top:3px}
+ #now #note h3{font-size:clamp(27px,7.5vw,40px);margin:0 0 8px}
+ #now #note p{margin:0}
+ .rideHint{display:none}
+ #now #snowfall{pointer-events:none}
+ body[data-page=world] #world{padding-bottom:calc(var(--foot) + 16px)}
+ #world .atlas{align-items:center}
+ #world .atlas h2{margin:8px 0 0;order:0}
+ #world .atlas #places{display:none}
+ #world #earth{order:1;width:min(95vw,48svh);max-width:95vw;aspect-ratio:1;align-self:center}
+ #world #pickCountry{display:block;order:2;color:#fffdf4;min-height:46px;width:100%;background:#14191a;border:1px solid #ffffff54;padding:8px 14px;font:600 16px Man;border-radius:12px}
+ #world #explore{order:4;opacity:.75;font-size:13px}
+ #world #memory{order:3;width:100%;margin:14px 0}
+ #world #memory strong{display:none}
+ #beliefs .essays [data-id=beliefs] blockquote{font-size:clamp(25px,min(8vw,4.2svh),44px);line-height:1.1;margin:0 0 12px}
+ #beliefs .essays [data-id=beliefs] cite{font-size:14px;margin-top:12px}
+ #beliefs .essays p{margin:10px 0;font-size:16px;line-height:1.45}
+ #beliefs .essays .forward{margin-top:14px}
+ #beliefs .weave{width:min(77vw,32svh)}
+ #beads{filter:none}
+ #beliefs .essays h2{font-size:clamp(33px,8.7vw,52px)}
+ #lab #skyMap button{font-size:clamp(16px,4.9vw,26px)}
+ body[data-page=lab] #skyMap button:nth-last-child(4){max-width:42%}
+}
+@media(max-width:850px) and (max-height:710px){
+ #now #range{height:24svh}
+ #now .nowHeading .label{font-size:9px}
+ #now .nowHeading{margin:0}
+ #now #note p{font-size:15px}
+ #now #note h3{font-size:26px}
+ #beliefs .weave{width:min(73vw,30svh)}
+ #world #earth{width:min(94vw,42svh)}
+ #world #memory{font-size:15px}
+}
+@media(max-width:850px) and (orientation:landscape) and (max-height:520px){
+ #home h1{font-size:min(11vw,16svh);top:28%}
+ #home .onAir{left:16%;top:40%}
+ #home #alias{top:43%;font-size:12px}
+ #home .moon{top:29%;right:9%;width:6vw}
+ #home .base{display:none}
+ #home .animal{bottom:12%}
+ #home #summit{clip-path:polygon(0 65%,50% 47%,100% 65%,100% 80%,0 80%)}
+ #home .onAir #sound strong{font-size:18px}
+ .atlas #earth{width:min(42vw,67svh)}
+}
+@media(max-width:850px) and (orientation:portrait){
+ #lab [data-id=table] #match{width:clamp(145px,calc((100svh - var(--foot) - var(--cap) - 305px)*.8),86vw)}
+}
+@media(max-width:850px) and (max-height:620px){
+ #now #range{height:20svh}
+ #now #note p{font-size:14px;line-height:1.32}
+ #now #note h3{font-size:23px;margin-bottom:4px}
+ #world #explore{display:none}
+}
+@media(max-width:850px){
+ #beliefs .essays .forward{display:none}
+ body[data-view=time] #beliefs .weave{width:min(72vw,26svh)}
+ #beliefs .essays #compress{margin:0}
+}
+@media(max-width:850px) and (max-height:700px){
+ #beliefs .essays p{font-size:15px;line-height:1.35;margin:7px 0}
+ #beliefs .essays h2{font-size:29px;margin-bottom:8px}
+ #beliefs .essays{padding-top:4px}
+ body[data-view=time] #beliefs .weave{width:min(68vw,22svh)}
 }
