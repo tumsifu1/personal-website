@@ -52,7 +52,7 @@ function next(){
 }
 function mode(on){
  playing=on
- $('hunt').textContent=on?'Explore freely':'Play the globe ↗'
+ $('hunt').textContent=on?'Explore freely':'Play the globe'
  $('explore').hidden=on;$('clueBox').hidden=!on;$('memory').hidden=on
  document.querySelector('.atlas').classList.toggle('hunting',on)
  if(on)next()
@@ -81,7 +81,7 @@ window.choosePlace=id=>{
   $('feedback').textContent='✓ '+dest[1]+' stamped'
   $('memory').hidden=false
   $('skip').disabled=false
-  $('skip').textContent=stamps.length===14&&!replay.length?'Open completed passport ↗':'Next flight →'
+  $('skip').textContent=stamps.length===14&&!replay.length?'Open completed passport':'Next flight →'
   if(!reduced)$('book').animate([{transform:'scale(1.28) rotate(-8deg)'},{transform:'none'}],{duration:460})
  }
  if(dest!==from)route=[from.slice(2,4),dest.slice(2,4)]
@@ -133,11 +133,11 @@ window.cardPlay=(i,card)=>{
   const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b);return b
  }
  function link(label,hash){
-  const a=document.createElement('a');a.href='#'+hash;a.textContent=label+' ↗';box.append(a);return a
+  const a=document.createElement('a');a.href='#'+hash;a.textContent=label+'';box.append(a);return a
  }
  function close(){
   clearTimeout(timer);box.replaceChildren();text.forEach(p=>p.hidden=false)
-  button(actions[i]+' ↗',open)
+  button(actions[i]+'',open)
  }
  function open(){
   text.forEach(p=>p.hidden=true);box.replaceChildren()

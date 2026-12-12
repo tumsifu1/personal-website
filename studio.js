@@ -156,7 +156,7 @@ function draw(){
 }
 function stop(msg){
  live=false;keys.clear();$('call').textContent=msg
- $('serve').textContent=Math.max(red,blue)>=3?'Play again ↗':'Serve the ball ↗'
+ $('serve').textContent=Math.max(red,blue)>=3?'Play again':'Serve the ball'
  $('score').textContent=blue+' : '+red
 }
 function reset(){red=blue=0;bot=goal=player=x=360;y=450;stop('Your serve');draw()}
@@ -209,7 +209,7 @@ function loop(t){
 }
 $('fresh').onclick=reset
 $('serve').onclick=()=>{
- if(live){stop('Paused');$('serve').textContent='Resume ↗';return}
+ if(live){stop('Paused');$('serve').textContent='Resume';return}
  if(Math.max(red,blue)>=3)reset()
  if(!$('serve').textContent.startsWith('Resume')){
   x=360;y=450;vx=(Math.random()-.5)*530;vy=405;hit=0

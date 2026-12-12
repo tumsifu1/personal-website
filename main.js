@@ -21,6 +21,11 @@ function show(n,direction=1){
  document.querySelector('.behind').style.background=palette[(index+1)%4]
  if(!reduced)el.animate([{transform:'translateX('+direction*75+'px) rotate('+direction*6+'deg)',opacity:0},{transform:'none',opacity:1}],{duration:370,easing:'ease-out'})
  window.cardPlay?.(index,el)
+ if(innerWidth<=850&&activeStory()){
+  const list=$('chapters'),current=list.children[index]
+  list.scrollTo({left:current.offsetLeft-list.offsetLeft-(list.clientWidth-current.offsetWidth)/2,behavior:reduced?'instant':'smooth'})
+ }
+ function activeStory(){return !$('story').hidden}
  $('count').textContent=pad(index+1)+' / '+story.length
  Array.from($('chapters').children).forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
 }
@@ -47,7 +52,7 @@ function route(){
  $('trail').hidden=name!=='journey'
  $('triad').hidden=name!=='beliefs'
  $('beads').dataset.view=name
- document.body.dataset.page=active
+ document.body.dataset.page=active;document.body.dataset.view=name
  $('links').classList.remove('open');$('menu').setAttribute('aria-expanded','false')
  window.scrollTo(0,0)
  if(!reduced&&(sub||target).animate)(sub||target).animate([{opacity:.1,transform:'translateX('+dir*50+'px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
